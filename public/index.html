@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="VoiceNote – A premium note-taking app with voice commands, daily journal, and dark/light mode."/>
+  <title>VoiceNote – Smart Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">VoiceNote</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle Theme" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrapper">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+        <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search notes..." aria-label="Search notes"/>
+      <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="pinned">📌 Pinned</button>
+      <button class="tab" data-filter="journal">📔 Journal</button>
+    </div>
+
+    <!-- Notes List -->
+    <div class="notes-list" id="notesList">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📝</div>
+        <p>No notes yet</p>
+        <small>Create your first note!</small>
+      </div>
+    </div>
+
+    <!-- Create Note Buttons -->
+    <div class="create-actions">
+      <button class="btn-primary" id="newNoteBtn">
+        <span>+</span> New Note
+      </button>
+      <button class="btn-secondary" id="newJournalBtn" title="Create today's journal entry">
+        📔 Journal
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="icon-btn" id="menuToggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="topbar-center" id="noteTitleDisplay">Select or create a note</div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="pinBtn" title="Pin note" aria-label="Pin note" style="display:none">📌</button>
+        <button class="icon-btn" id="colorBtn" title="Note color" aria-label="Change note color" style="display:none">🎨</button>
+        <button class="icon-btn danger" id="deleteBtn" title="Delete note" aria-label="Delete note" style="display:none">🗑️</button>
+      </div>
+    </header>
+
+    <!-- Color Picker -->
+    <div class="color-picker" id="colorPicker" style="display:none">
+      <button class="color-swatch active" data-color="default" title="Default" style="background:var(--note-default)"></button>
+      <button class="color-swatch" data-color="rose"    title="Rose"    style="background:#e11d48"></button>
+      <button class="color-swatch" data-color="amber"   title="Amber"   style="background:#d97706"></button>
+      <button class="color-swatch" data-color="emerald" title="Emerald" style="background:#059669"></button>
+      <button class="color-swatch" data-color="sky"     title="Sky"     style="background:#0284c7"></button>
+      <button class="color-swatch" data-color="violet"  title="Violet"  style="background:#7c3aed"></button>
+      <button class="color-swatch" data-color="pink"    title="Pink"    style="background:#db2777"></button>
+    </div>
+
+    <!-- Editor Area -->
+    <div class="editor-wrapper" id="editorWrapper">
+      <!-- Welcome Screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+          <div class="welcome-hero">
+            <div class="hero-icon">🎙️</div>
+            <h1 class="welcome-title">VoiceNote</h1>
+            <p class="welcome-subtitle">Your intelligent note-taking companion</p>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <span class="feature-icon">✍️</span>
+              <h3>Smart Notes</h3>
+              <p>Create, edit, organize with auto-save</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">🎙️</span>
+              <h3>Voice to Text</h3>
+              <p>Speak and your words appear instantly</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">📔</span>
+              <h3>Daily Journal</h3>
+              <p>Auto-dated entries for your daily life</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icon">🎨</span>
+              <h3>Themes & Colors</h3>
+              <p>Personalize with colors and dark/light mode</p>
+            </div>
+          </div>
+          <button class="btn-primary large" id="welcomeNewNote">✨ Create Your First Note</button>
+        </div>
+      </div>
+
+      <!-- Editor -->
+      <div class="editor-area" id="editorArea" style="display:none">
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="tool-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button class="tool-btn" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button class="tool-btn" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn" data-cmd="insertUnorderedList" title="Bullet list">• List</button>
+            <button class="tool-btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+            <div class="tool-divider"></div>
+            <button class="tool-btn" data-cmd="formatBlock" data-value="h2" title="Heading">H</button>
+            <button class="tool-btn" data-cmd="removeFormat" title="Clear formatting">✕ fmt</button>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <input type="text" id="noteTitle" class="note-title-input" placeholder="Note title..."/>
+
+        <!-- Voice Bar -->
+        <div class="voice-bar" id="voiceBar">
+          <div class="voice-status" id="voiceStatus">
+            <span id="voiceStatusText">Click mic to start voice recording</span>
+          </div>
+          <div class="voice-waves" id="voiceWaves" style="display:none">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+          </div>
+          <div class="voice-transcript" id="voiceTranscript" style="display:none">
+            <span id="liveTranscript"></span>
+          </div>
+          <button class="mic-btn" id="micBtn" aria-label="Start voice recording">
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 10a7 7 0 0 0 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 19v3M9 22h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="mic-label">Voice</span>
+          </button>
+        </div>
+
+        <!-- Content -->
+        <div id="noteContent" class="note-content" contenteditable="true" data-placeholder="Start writing your note... or use the 🎙️ to speak!"></div>
+
+        <!-- Footer -->
+        <div class="editor-footer">
+          <span class="save-status" id="saveStatus">All changes saved</span>
+          <span class="word-count" id="wordCount">0 words</span>
+          <span class="note-date" id="noteDate"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-overlay" id="deleteModal" style="display:none">
+    <div class="modal">
+      <div class="modal-icon">🗑️</div>
+      <h3>Delete Note?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelDelete">Cancel</button>
+        <button class="btn-danger" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
